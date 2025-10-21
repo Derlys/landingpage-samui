@@ -1,31 +1,26 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
-import starlight from '@astrojs/starlight';
-import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from 'astro/config'
+import starlight from '@astrojs/starlight'
+import tailwindcss from '@tailwindcss/vite'
 
 // https://astro.build/config
 export default defineConfig({
 	integrations: [
 		starlight({
-			title: 'Docs with Tailwind',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
-			sidebar: [
-				{
-					label: 'Guides',
-					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
-					],
-				},
-				{
-					label: 'Reference',
-					autogenerate: { directory: 'reference' },
-				},
+			title: 'Samui Wallet',
+			logo: {
+
+				src: '/public/samui.png',
+			},
+			social: [
+				{ icon: 'x.com', label: 'X / Twitter', href: 'https://x.com/SamuiBuild' },
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/samui-build/samui-wallet' },
 			],
+
 			customCss: ['./src/styles/global.css'],
 		}),
 	],
 	vite: {
 		plugins: [tailwindcss()],
 	},
-});
+})
