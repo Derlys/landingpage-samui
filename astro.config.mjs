@@ -8,7 +8,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Samui",
-      favicon: "./public/icon-white-bg.png",
+      favicon: "./src/assets/logo.svg",
       logo: {
         src: "./src/assets/logo.svg",
       },
@@ -30,7 +30,7 @@ export default defineConfig({
         {
           tag: "script",
           attrs: {
-            src: "/external-links.js", // 👈 tu script global
+            src: "/external-links.js",
             defer: true,
           },
         },
