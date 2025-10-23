@@ -1,31 +1,43 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
-import starlight from '@astrojs/starlight';
-import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from "astro/config";
+import starlight from "@astrojs/starlight";
+import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-	integrations: [
-		starlight({
-			title: 'Docs with Tailwind',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
-			sidebar: [
-				{
-					label: 'Guides',
-					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
-					],
-				},
-				{
-					label: 'Reference',
-					autogenerate: { directory: 'reference' },
-				},
-			],
-			customCss: ['./src/styles/global.css'],
-		}),
-	],
-	vite: {
-		plugins: [tailwindcss()],
-	},
+  integrations: [
+    starlight({
+      title: "Samui",
+      favicon: "./src/assets/logo.svg",
+      logo: {
+        src: "./src/assets/logo.svg",
+      },
+      social: [
+        {
+          icon: "x.com",
+          label: "X / Twitter",
+          href: "https://x.com/SamuiBuild ",
+        },
+        {
+          icon: "github",
+          label: "GitHub",
+          href: "https://github.com/samui-build/samui-wallet",
+        },
+      ],
+
+      customCss: ["./src/styles/global.css"],
+      head: [
+        {
+          tag: "script",
+          attrs: {
+            src: "/external-links.js",
+            defer: true,
+          },
+        },
+      ],
+    }),
+  ],
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });
